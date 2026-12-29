@@ -21,6 +21,10 @@ const revealJs = fs.readFileSync(
   path.join(PUBLIC_DIR, 'assets/js/reveal.js'),
   'utf8',
 );
+const pagesWorkflow = fs.readFileSync(
+  path.resolve(PUBLIC_DIR, '../.github/workflows/pages.yml'),
+  'utf8',
+);
 
 const ALLOWED_SERVICES = [
   'Projetos Elétricos e Hidráulicos',
@@ -153,6 +157,17 @@ test('quote form validates fields and builds formatted WhatsApp URL', () => {
   );
   assert.equal(invalidChars.valid, false);
   assert.ok(invalidChars.errors.phone);
+});
+
+test('GitHub Pages workflow tests and publishes public on main pushes', () => {
+  assert.match(pagesWorkflow, /branches:\s*\n\s*-\s*main/);
+  assert.match(pagesWorkflow, /workflow_dispatch:/);
+  assert.match(pagesWorkflow, /pages:\s*write/);
+  assert.match(pagesWorkflow, /id-token:\s*write/);
+  assert.match(pagesWorkflow, /run:\s*npm test/);
+  assert.match(pagesWorkflow, /uses:\s*actions\/upload-pages-artifact@/);
+  assert.match(pagesWorkflow, /path:\s*public/);
+  assert.match(pagesWorkflow, /uses:\s*actions\/deploy-pages@/);
 });
 
 test('privacy page explains no database storage and no chat mentions', () => {
