@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
 
 Sitemap: https://adriel-veiga.github.io/lsc/sitemap.xml
