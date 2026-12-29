@@ -72,14 +72,18 @@ test('landing page has single primary WhatsApp CTA in header and two hero action
   assert.match(heroHtml, /Energia e água com/);
 });
 
-test('landing page removes generic AI artifacts and replaces chat with a discreet WhatsApp button', () => {
+test('landing page removes generic AI artifacts and floating WhatsApp button', () => {
   assert.doesNotMatch(indexHtml, /class="ticker/);
   assert.doesNotMatch(indexHtml, /Assistente Virtual/i);
   assert.doesNotMatch(indexHtml, /chat-panel|chat-launcher/);
   assert.doesNotMatch(indexHtml, /\/\/ nossos serviços/i);
+  assert.doesNotMatch(indexHtml, /whatsapp-float/);
+  assert.doesNotMatch(stylesCss, /\.whatsapp-float/);
   assert.equal(fs.existsSync(path.join(PUBLIC_DIR, 'assets/js/chat.js')), false);
-  assert.match(indexHtml, /class="whatsapp-float"[^>]*aria-label="Falar no WhatsApp/);
-  assert.match(stylesCss, /\.whatsapp-float\s*\{/);
+  assert.equal((indexHtml.match(/wa\.me/g) ?? []).length, 1);
+  assert.equal(fs.existsSync(path.resolve(PUBLIC_DIR, '../server.js')), false);
+  assert.equal(fs.existsSync(path.resolve(PUBLIC_DIR, '../src')), false);
+  assert.equal(fs.existsSync(path.resolve(PUBLIC_DIR, '../.env.example')), false);
 });
 
 test('service actions map to existing form options', () => {
