@@ -50,19 +50,12 @@ tests/site.test.js        testes da página, formulário e privacidade
 
 ## Deploy no GitHub Pages
 
-O site é publicado a partir da branch `gh-pages`, que contém somente o conteúdo de `public/` na raiz. No GitHub, em **Settings → Pages**, selecione **Deploy from a branch**, branch `gh-pages` e pasta `/ (root)`.
+O deploy é feito automaticamente pelo GitHub Actions a partir da branch `main`. O workflow `.github/workflows/pages.yml` roda os testes, empacota a pasta `public/` e publica o site no GitHub Pages a cada push na `main` ou execução manual em **Actions**.
 
-Para regenerar a branch `gh-pages` após alterações em `public/`, usando um índice temporário (sem criar worktree):
+Configuração inicial no GitHub:
 
-```bash
-tmpdir=$(mktemp -d)
-indexdir=$(mktemp -d)
-repo_git_dir=$(git rev-parse --absolute-git-dir)
-git archive main:public | tar -x -C "$tmpdir"
-(cd "$tmpdir" && GIT_DIR="$repo_git_dir" GIT_INDEX_FILE="$indexdir/index" git add -A)
-tree=$(GIT_INDEX_FILE="$indexdir/index" git write-tree)
-commit=$(git commit-tree "$tree" -m "chore(deploy): publica conteúdo de public no GitHub Pages")
-git branch -f gh-pages "$commit"
-git push origin gh-pages --force
-rm -rf "$tmpdir" "$indexdir"
-```
+1. Acesse **Settings → Pages**.
+2. Em **Build and deployment → Source**, selecione **GitHub Actions**.
+3. Faça um push na `main` ou execute o workflow manualmente na aba **Actions**.
+
+O site fica disponível em `https://adriel-veiga.github.io/lsc/`. A branch `gh-pages` não é mais necessária para esse fluxo.

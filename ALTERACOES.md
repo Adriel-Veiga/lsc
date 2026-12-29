@@ -1,5 +1,12 @@
 # Alterações realizadas
 
+## Deploy automático no GitHub Pages
+
+- Adicionado workflow `.github/workflows/pages.yml` para testar e publicar `public/` no GitHub Pages a cada push na `main` ou execução manual.
+- Configuradas permissões de `pages: write` e `id-token: write`, ambiente `github-pages` e concorrência para evitar deploys simultâneos.
+- Removido `Disallow: /api/` do `robots.txt`, já que o site não possui mais backend.
+- Atualizada a documentação para orientar a seleção de **GitHub Actions** em **Settings → Pages**.
+
 ## Remoção de backend e botão flutuante
 
 - Removido o botão flutuante de WhatsApp da parte inferior da página; o contato permanece no CTA do header e no formulário de orçamento.
