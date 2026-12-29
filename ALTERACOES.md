@@ -1,5 +1,12 @@
 # Alterações realizadas
 
+## Remoção de backend e botão flutuante
+
+- Removido o botão flutuante de WhatsApp da parte inferior da página; o contato permanece no CTA do header e no formulário de orçamento.
+- Removido o backend Node.js (`server.js`, `src/`), a rota `/api/chat`, os testes de backend e o `.env.example`, pois o site é totalmente estático.
+- Removido o redirecionamento legado `empresa.html`, que dependia do servidor.
+- Simplificado `package.json` para manter apenas o script de testes e atualizada a documentação para pré-visualização com servidor HTTP estático.
+
 ## Refatoração da landing page
 
 - Reestruturado `public/index.html` na ordem solicitada: header fixo, hero em tela cheia, `#sobre`, `#servicos`, `#seguranca`, `#horario`, `#orcamento` e rodapé em três colunas.
