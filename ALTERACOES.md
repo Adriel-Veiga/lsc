@@ -49,6 +49,13 @@
 - Adicionados `robots.txt`, `sitemap.xml` e imagem `og-image.jpg` local.
 - Adicionadas descrições alternativas (`alt`) nas imagens e `aria-hidden="true"` nos ícones decorativos.
 
+## GitHub Pages
+
+- Caminhos de assets, privacidade, `sitemap.xml`, `robots.txt` e metadados foram ajustados para caminhos relativos e para a URL `https://adriel-veiga.github.io/lsc/`.
+- Adicionado `public/.nojekyll`.
+- Criada a branch `gh-pages` com o conteúdo de `public/` na raiz para publicação no GitHub Pages.
+- O chat continua indisponível no Pages por depender do servidor Node.js.
+
 ## Testes
 
 - Criada suíte em `tests/chat.test.js` com `node:test` cobrindo:

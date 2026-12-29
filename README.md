@@ -80,8 +80,27 @@ tests/                    testes unitários e de integração
 - A política de privacidade está em `public/privacidade.html` e cobre o chat, o formulário e o WhatsApp.
 - Fontes e imagens ficam hospedadas no próprio domínio para evitar chamadas a terceiros.
 
-## Deploy
+## Deploy no GitHub Pages
 
-O site precisa de um ambiente com Node.js para atender `/api/chat`. Em hospedagens apenas estáticas, será necessário publicar o backend separadamente ou converter `src/routes/chat.js` em uma função serverless.
+O front-end é publicado a partir da branch `gh-pages`, que contém somente o conteúdo de `public/` na raiz. No GitHub, em **Settings → Pages**, selecione **Deploy from a branch**, branch `gh-pages` e pasta `/ (root)`.
 
-Em produção, configure `ANTHROPIC_API_KEY` e `ALLOWED_ORIGIN` no painel de variáveis de ambiente e não envie o arquivo `.env` ao repositório.
+Como o chat depende de Node.js, `/api/chat` não funciona no GitHub Pages. O restante do site, o formulário de orçamento e a página de privacidade funcionam normalmente.
+
+Para regenerar a branch `gh-pages` após alterações em `public/`, usando um índice temporário (sem criar worktree):
+
+```bash
+tmpdir=$(mktemp -d)
+indexdir=$(mktemp -d)
+repo_git_dir=$(git rev-parse --absolute-git-dir)
+git archive main:public | tar -x -C "$tmpdir"
+(cd "$tmpdir" && GIT_DIR="$repo_git_dir" GIT_INDEX_FILE="$indexdir/index" git add -A)
+tree=$(GIT_INDEX_FILE="$indexdir/index" git write-tree)
+commit=$(git commit-tree "$tree" -m "chore(deploy): publica conteúdo de public no GitHub Pages")
+git branch -f gh-pages "$commit"
+git push origin gh-pages --force
+rm -rf "$tmpdir" "$indexdir"
+```
+
+## Deploy completo com backend
+
+O site completo também pode ser hospedado em ambientes com Node.js, como Render, Railway, Fly.io ou VPS, mantendo `server.js`, `/api/chat`, CSP e headers de segurança.
