@@ -285,9 +285,17 @@ test('static routes serve HTML with security headers and redirect legacy URL', a
   assert.match(homeResponse.headers.get('content-security-policy'), /default-src 'self'/);
   assert.match(homeResponse.headers.get('content-security-policy'), /sha256-/);
   assert.equal(homeResponse.headers.get('x-content-type-options'), 'nosniff');
-  assert.match(html, /\/assets\/css\/styles\.css/);
+  assert.match(html, /\.\/assets\/css\/styles\.css/);
+  assert.doesNotMatch(html, /(?:href|src)="\/assets\//);
+  assert.doesNotMatch(html, /href="\/privacidade\.html"/);
   assert.doesNotMatch(html, /onclick=/);
   assert.doesNotMatch(html, /<style/);
+
+  const privacyResponse = await fetch(`${baseUrl}/privacidade.html`);
+  const privacyHtml = await privacyResponse.text();
+  assert.equal(privacyResponse.status, 200);
+  assert.match(privacyHtml, /\.\/assets\/css\/styles\.css/);
+  assert.doesNotMatch(privacyHtml, /href="\/assets\//);
 
   const legacyResponse = await fetch(`${baseUrl}/empresa.html`, { redirect: 'manual' });
   assert.equal(legacyResponse.status, 301);
