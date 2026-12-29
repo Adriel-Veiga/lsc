@@ -1,6 +1,6 @@
 # LSC Power Solutions
 
-Site institucional da LSC Power Solutions com assistente virtual próprio. O front-end é estático (HTML, CSS e JavaScript sem frameworks) e o backend usa apenas módulos nativos do Node.js.
+Landing page institucional da LSC Power Solutions com foco em serviços, segurança e solicitação de orçamento pelo WhatsApp. O front-end é estático (HTML, CSS e JavaScript sem frameworks) e o backend opcional usa apenas módulos nativos do Node.js, mantendo a rota `/api/chat` isolada do site.
 
 ## Requisitos
 
@@ -67,7 +67,8 @@ src/middleware/validateChat.js  validação de payload e histórico
 src/middleware/rateLimit.js     rate limit em memória
 src/routes/chat.js        handler HTTP do chat e mapeamento de erros
 public/                   arquivos servidos estaticamente
-tests/                    testes unitários e de integração
+public/assets/js/         menu, scroll reveal, serviços e formulário de orçamento
+tests/                    testes unitários e de integração (backend e landing page)
 ```
 
 ## Segurança e privacidade
@@ -76,15 +77,15 @@ tests/                    testes unitários e de integração
 - O navegador envia `message` e um histórico curto validado; tamanhos e papéis são checados no backend.
 - A rota de chat aplica rate limit por IP e limite de corpo da requisição.
 - Headers de segurança e Content Security Policy são enviados pelo servidor; o hash do JSON-LD é calculado a partir do `index.html`.
-- O formulário de orçamento não persiste dados no servidor: apenas valida e abre o WhatsApp com a mensagem preenchida.
-- A política de privacidade está em `public/privacidade.html` e cobre o chat, o formulário e o WhatsApp.
+- O formulário de orçamento não persiste dados no servidor: apenas valida e abre o WhatsApp com a mensagem formatada.
+- A política de privacidade está em `public/privacidade.html` e cobre o formulário, a ausência de banco de dados e o envio pelo WhatsApp.
 - Fontes e imagens ficam hospedadas no próprio domínio para evitar chamadas a terceiros.
 
 ## Deploy no GitHub Pages
 
 O front-end é publicado a partir da branch `gh-pages`, que contém somente o conteúdo de `public/` na raiz. No GitHub, em **Settings → Pages**, selecione **Deploy from a branch**, branch `gh-pages` e pasta `/ (root)`.
 
-Como o chat depende de Node.js, `/api/chat` não funciona no GitHub Pages. O restante do site, o formulário de orçamento e a página de privacidade funcionam normalmente.
+A landing page é totalmente estática e não depende de backend no GitHub Pages. O assistente virtual foi removido do front-end; a rota `/api/chat` continua disponível apenas quando o servidor Node.js é executado e não é usada pela página publicada.
 
 Para regenerar a branch `gh-pages` após alterações em `public/`, usando um índice temporário (sem criar worktree):
 

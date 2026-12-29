@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Site institucional da LSC Power Solutions com assistente virtual via API própria.",
+  "description": "Landing page institucional da LSC Power Solutions com orçamento via WhatsApp.",
   "engines": {
     "node": ">=20.6"
   },

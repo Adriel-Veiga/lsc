@@ -1,5 +1,18 @@
 # Alterações realizadas
 
+## Refatoração da landing page
+
+- Reestruturado `public/index.html` na ordem solicitada: header fixo, hero em tela cheia, `#sobre`, `#servicos`, `#seguranca`, `#horario`, `#orcamento` e rodapé em três colunas.
+- Removidos ticker/marquee, badges decorativas, códigos comentados e o widget de assistente virtual; adicionado botão flutuante discreto de WhatsApp.
+- Hero reformulado com fundo animado sutil, imagem tratada e botões para `#orcamento` e `#servicos`.
+- Cards de serviço passaram a pré-selecionar o serviço no formulário e rolar até `#orcamento`.
+- Adicionado scroll reveal com `IntersectionObserver`, stagger nos cards e respeito a `prefers-reduced-motion`.
+- Formulário revalidado com nome, telefone (incluindo caracteres permitidos e formatação da mensagem) e serviço; abertura síncrona do WhatsApp da LSC.
+- Reescrito CSS mobile-first com variáveis, contraste WCAG AA, foco visível e rodapé responsivo.
+- Atualizada a Política de Privacidade para refletir o formulário sem banco de dados e o envio apenas pelo WhatsApp.
+- Removidos assets não utilizados (`eletrica.webp`, `hidraulica.webp`, `manutencao.webp`, `solar.webp`, fonte JetBrains Mono e `chat.js` do front-end).
+- Adicionada suíte `tests/site.test.js` cobrindo ordem das seções, CTAs, remoção de artefatos, reveal, validação e privacidade.
+
 ## Estrutura e organização
 
 - O conteúdo de `empresa.html` foi migrado para `public/index.html`, com CSS e JavaScript separados.
