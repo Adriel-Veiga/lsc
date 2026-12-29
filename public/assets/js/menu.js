@@ -1,21 +1,27 @@
 export function initMenu() {
-  const burger = document.querySelector('.burger');
-  const links = document.querySelector('nav.links');
-  if (!burger || !links) {
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+
+  if (!header || !toggle || !nav) {
     return;
   }
 
   function setOpen(isOpen) {
-    links.classList.toggle('open', isOpen);
-    burger.setAttribute('aria-expanded', String(isOpen));
-    burger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    nav.classList.toggle('is-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
   }
 
-  burger.addEventListener('click', () => {
-    setOpen(!links.classList.contains('open'));
+  function updateHeaderState() {
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+
+  toggle.addEventListener('click', () => {
+    setOpen(!nav.classList.contains('is-open'));
   });
 
-  links.addEventListener('click', (event) => {
+  nav.addEventListener('click', (event) => {
     if (event.target.closest('a')) {
       setOpen(false);
     }
@@ -23,18 +29,28 @@ export function initMenu() {
 
   document.addEventListener('click', (event) => {
     if (
-      links.classList.contains('open') &&
-      !links.contains(event.target) &&
-      !burger.contains(event.target)
+      nav.classList.contains('is-open') &&
+      !nav.contains(event.target) &&
+      !toggle.contains(event.target)
     ) {
       setOpen(false);
     }
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && links.classList.contains('open')) {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
       setOpen(false);
-      burger.focus();
+      toggle.focus();
     }
   });
+
+  const desktopQuery = window.matchMedia('(min-width: 880px)');
+  desktopQuery.addEventListener('change', (event) => {
+    if (event.matches) {
+      setOpen(false);
+    }
+  });
+
+  updateHeaderState();
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
 }
